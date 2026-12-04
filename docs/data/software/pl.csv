@@ -278,3 +278,10 @@ Year,Venue,Authors,Title,Tags,P,E,N
 # #### HLS program analysis
 # Solution: verifying functional correctness of HLS, analyzing performance bottlenecks, ensuring interface compatibility
 2025,FPGA,UoE,Latency Insensitivity Testing for Dataflow HLS Designs,Automated Latency Insensitivity Testing; Parallel Hardware-Accelerated Testing Platform; Test space reduction; Stalling Units (SU),4,4,4
+
+# #### Formal Verification of GPU Kernels
+# Challenge: Concurrent GPU threads and asynchronous hardware operations can interleave in many ways, making it difficult to establish synchronization safety and functional correctness for optimized kernels across all legal schedules.
+# Solution: Model GPU execution and synchronization to check barrier correctness, data-race freedom, and resource lifetimes. Use symbolic execution and algebraic equivalence checking to establish agreement with a reference computation.
+2015,PLDI,Stanford,Verification of Producer-Consumer Synchronization in GPU Programs,no deadlocks in warp-specialized kernels; safe reuse of named barriers across synchronization rounds; no data races in shared memory,4,3,4
+2026,OOPSLA,Stanford,Equivalence Checking of ML GPU Kernels,structured thread blocks with static control flow and addresses; race-checked symbolic execution; exponential-polynomial equivalence checking,4,3,3
+2026,arXiv,CMU,SentryWard: Formal Verification of Warp-Specialized GPU Kernels,consistent barrier synchronization across execution schedules; no data races in GPU memory; safe access to tensor memory between allocation and release,4,4,4
