@@ -24,6 +24,13 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2026,ICLR,CASIA,Householder-Diagonalized Linear Attention (HDLA): Utilizing Enhanced Decay Mechanism for Efficient Sequence Modeling,Householder-diagonalized decay; diagonal-plus-rank-2 state transitions; rank-generalized chunk-wise parallel algorithm,3,4,4
 2026,NeurIPS,Meta,Sparse Delta Memory: Scaling the State of Linear RNNs through Sparsity,product-key top-k sparse memory addressing; selected-slot gated delta updates; learned initial memory state; sparse-update rollback for memory-efficient backpropagation,4,4,4
 
+# #### Recurrent-State Speculative Decoding
+# Challenge: Speculative verification for recurrent models can require a full state snapshot per candidate, and advancing the accepted state incurs frequent writes of large recurrent matrices.
+# See [Runtime Optimization for Speculative Decoding](#runtime-optimization-for-speculative-decoding) for draft scheduling and [Speculative Decoding Accelerators](../hardware/accelerators.md#speculative-decoding-accelerators) for hardware implementations.
+2026,arXiv,Thomson Reuters,TreeWY: Speculative Verification for Gated DeltaNet Hybrids,strict-ancestor WY factorization for Gated DeltaNet; one triangular solve across the draft tree; pseudo-value cache with accepted-path state reconstruction; CUDA graph capture for chain verification,4,4,3
+2026,arXiv,Princeton,"ReplaySSM: Cache SSM Inputs, Not State",periodic recurrent-state checkpointing with a bounded input buffer; accepted-prefix rollback by moving a buffer pointer; output-only verification for Mamba-2 and Gated DeltaNet; separate low-precision output and high-precision recurrence checkpoints,4,4,4
+2027,HPCA,NJU & Ant Group,Twig: Parallel and Memory-Efficient Tree Speculative Decoding for Hybrid-Attention LLMs,ancestor-masked finite Neumann solver; value-tiled tensor-core tree verification; compact per-token factors for batched accepted-path commit; hardware-calibrated batch-wide verification budget,4,4,4
+
 # #### LLM Algorithm
 # Solution: enable ai chat with human, some people think is the way to AGI.
 2020,arXiv,OpenAI,Scaling Laws for Neural Language Models,fundamentals of LLM; increase model size and performance raise,4,5,5
