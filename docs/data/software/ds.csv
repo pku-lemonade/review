@@ -104,6 +104,11 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2024,EuroSys,Microsoft,Automatic Root Cause Analysis via Large Language Models for Cloud Incidents,time-weighted similarity search; few-shot chain-of-thought prompting; hierarchical diagnosis via summarization,4,4,2
 2025,SIGCOMM,NJU&Alibaba,Towards LLM-Based Failure Localization in Production-Scale Networks,hierarchical reasoning; multi-pipeline data integration; continuous prompt optimization; entropy-based early stop,4,4,2
 
+# ### Cloud Service Outages and Incidents
+# Challenge: Use incident reports and service measurements to explain why production services fail and what determines their recovery.
+2022,OSDI,UNH,Metastable Failures in the Wild,production incident analysis; classification of overload triggers and self-sustaining feedback; controlled reproduction of workload amplification and capacity degradation,4,5,4
+2025,arXiv,Vrije Universiteit Amsterdam,An Empirical Characterization of Outages and Incidents in Public Services for Large Language Models,empirical characterization of outages; failure recovery optimization; public LLM service reliability,,,
+
 # ## Microservices
 # Focusing on the microservices.
 
@@ -311,9 +316,10 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2025,arXiv,HKUST,DreamDDP: Accelerating Data Parallel Distributed LLM Training with Layer-wise Scheduled Partial Synchronization,partial synchronization based local SGD; DFS algorithm with pruned search space; enables the opportunity of overlapping communication and computation,,,
 
 # ### ML Training Systems
-# Solution: balance between faster training and high precision.
+# Challenge: Sustain training progress on a shared cluster when GPU allocations change, jobs contend for network links, or workers fail.
 2023,SOSP,CMU,"Sia: Heterogeneity-aware, goodput-optimized ML-cluster scheduling",heterogeneity-aware and adaptivity-aware; ILP formulation for scheduling; bootstrapped from observing just a few mini-batches,,,
 2023,SOSP,Rice&AWS,Gemini: Fast Failure Recovery in Distributed Training with In-Memory Checkpoints,holistic trace analysis; cross-layer failure detection; checkpoint partition algorithm,4,4,2
+2024,NSDI,UT Austin,CASSINI: Network-Aware Job Scheduling in Machine Learning Clusters,circular representation of periodic link demand; compatibility-based job placement; bipartite job-link affinity graph for assigning iteration offsets,4,4,4
 
 # ### LLM Inference Heterogeneous Systems <a name="LLM-Inference-Heterogeneous-Systems"></a>
 # Solution: managing diverse hardware and software environments, balancing workloads across uneven resources, meeting the SLO.
@@ -387,6 +393,8 @@ Year,Venue,Authors,Title,Tags,P,E,N
 # ### LLM-Related Scheduling <a name="LLM-Related-Scheduling"></a>
 # Challenge: efficiently managing the immense computational and memory demands of training and inference across numerous interconnected devices, requiring sophisticated strategies to partition massive models.
 
+# Related: See [Cloud Service Outages and Incidents](#cloud-service-outages-and-incidents) for empirical studies of service reliability, including public LLM services.
+
 # #### LLM Request Scheduling
 # Solution: develop intelligent strategies to route requests, prioritize urgent or critical tasks, handle varying input lengths and complexities, manage resource contention to meet the SLO requirements.
 2024,arXiv,Yale,TimelyLLM: Segmented LLM Serving System for Time-sensitive Robotic Applications,segmented generation; time-sensitive scheduling; latency-guided batch size selection,,,
@@ -430,9 +438,6 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2025,INFOCOM,UoA,SPIN: Accelerating Large Language Model Inference with Heterogeneous Speculative Models,internal neurons sparsification; model-agnostic acceleration framework; dynamic early-exit thresholds; multi-layered feature fusion,,,
 2025,arXic,SUST,FlowSpec: Continuous Pipelined Speculative Decoding for Efficient Distributed LLM Inference,SPEC on memory limited dedvices; Efficient draft management with tree pruning and early stop reduces redundancy and maintains causal relationships,3,3,3
 2026,arXiv,Miscrosoft,LLM-42: Enabling Determinism in LLM Inference with Verified Speculation,shape consistency kernel design; selective determinism,4,3,3
-
-# #### LLM Serving Outages and Incidents
-2025,arXiv,Vrije Universiteit Amsterdam,An Empirical Characterization of Outages and Incidents in Public Services for Large Language Models,empirical characterization of outages; failure recovery optimization; public LLM service reliability,,,
 
 # #### Energy-Optimized LLM Scheduling
 2025,arXiv,UvA,GREEN-CODE: Optimizing Energy Efficiency in Large Language Models for Code Generation,dynamic early exit; energy-aware code generation; reinforcement learning for llms,,,
