@@ -45,9 +45,11 @@ Year,Venue,Authors,Title,Tags,P,E,N
 # Challenge: Efficiently scheduling tasks on heterogeneous accelerators while considering their unique characteristics and constraints.
 2023,ISCA,Tsinghua University,Shogun: A Task Scheduling Framework for Graph Mining Accelerators,locality-aware out-of-order task scheduling; task tree for decoupling; task tree splitting; search tree merging,4,4,3
 # ### Variation Impact
+# Challenge: Determine how timing differences between processes affect communication stalls and total runtime in parallel applications.
 # Solution: Characterize sources of variation (hardware; software; environment); develop models to predict variation impact; implement techniques to reduce variation (e.g., dynamic voltage and frequency scaling, adaptive scheduling).
 2009,HPCMP,UCSD,Measuring and Understanding Variation in Benchmark Performance,MPI communication variation; distribution of performance variation,,,
 2016,SC,UNM,Understanding Performance Interference in Next-Generation HPC Systems,extreme value theory; bulk-synchronous parallel based modeling; gang/earliest deadline first scheduling,,,
+2023,FGCS,FAU,Making applications faster by asynchronous execution: Slowing down processes or relaxing MPI collectives,phase-space plots of MPI wait times; delay injection to desynchronize memory-bound processes; collective algorithm selection for computation and communication overlap,3,4,3
 # ### Stall Attribution
 # Challenge: Stall can be caused by hardware or software; identifying the root cause of stalls and their impact on performance is crucial for performance optimization.
 2023,ICPE,NC State University,DrGPU: A Top-Down Profiler for GPU,device memory stall; synchronization stall; instruction related stall; shared memory related stall,,,
