@@ -18,11 +18,21 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2024,NeurIPS,PKU,Visual Autoregressive Modeling: Scalable Image Generation via Next-Scale Prediction,VAR modeling with next-scale prediction; multi-scale quantization for coarse-to-fine tokenization; power-law scaling laws for visual AR models,4,5,5
 
 # #### Linear Attention State Capacity and Retention
-# Challenge: Fixed-size recurrent states limit long-context recall; increasing state capacity or enriching decay must preserve affordable per-token computation and parallel training.
-# Solution: Expand memory through sparse addressing or improve retention through structured higher-rank decay and chunk-wise parallel state updates.
+# Challenge: Fixed-size recurrent states limit long-context recall. More selective state updates and larger states must preserve affordable per-token computation and parallel training.
+# Solution: Parallelize delta-rule updates over chunks, increase capacity with sparse addressing, or improve retention with structured decay.
 # Related: See [Distributed Deep Learning Compilers](pl.md#distributed-deep-learning-compilers) for compiling linear-attention state propagation into GPU kernels with compute-communication overlap.
+2024,NeurIPS,MIT,Parallelizing Linear Transformers with the Delta Rule over Sequence Length,compact WY factorization of generalized Householder state transitions; lower-triangular solve for chunkwise delta-rule training; tensor-core matrix products with backward state recomputation; sliding-window and global attention hybrids,4,4,4
 2026,ICLR,CASIA,Householder-Diagonalized Linear Attention (HDLA): Utilizing Enhanced Decay Mechanism for Efficient Sequence Modeling,Householder-diagonalized decay; diagonal-plus-rank-2 state transitions; rank-generalized chunk-wise parallel algorithm,3,4,4
 2026,NeurIPS,Meta,Sparse Delta Memory: Scaling the State of Linear RNNs through Sparsity,product-key top-k sparse memory addressing; selected-slot gated delta updates; learned initial memory state; sparse-update rollback for memory-efficient backpropagation,4,4,4
+
+# #### Recurrent-State Speculative Decoding
+# Challenge: Speculative verification for recurrent models can require a full state snapshot per candidate, and advancing the accepted state incurs frequent writes of large recurrent matrices.
+# See [Runtime Optimization for Speculative Decoding](#runtime-optimization-for-speculative-decoding) for draft scheduling and [Speculative Decoding Accelerators](../hardware/accelerators.md#speculative-decoding-accelerators) for hardware implementations.
+2025,NeurIPS,UCLA,STree: Speculative Tree Decoding for Hybrid State Space Models,ancestor-masked accumulation of diagonal state transitions; packed-tree scan with one initial state; output-only verification in shared memory; accepted-path activation replay,4,4,4
+2026,arXiv,Thomson Reuters,TreeWY: Speculative Verification for Gated DeltaNet Hybrids,strict-ancestor WY factorization for Gated DeltaNet; one triangular solve across the draft tree; pseudo-value cache with accepted-path state reconstruction; CUDA graph capture for chain verification,4,4,3
+2026,arXiv,Princeton,"ReplaySSM: Cache SSM Inputs, Not State",periodic recurrent-state checkpointing with a bounded input buffer; accepted-prefix rollback by moving a buffer pointer; output-only verification for Mamba-2 and Gated DeltaNet; separate low-precision output and high-precision recurrence checkpoints,4,4,4
+2026,arXiv,NJU,SpecLA: Efficient Speculative Decoding for Linear-Attention Models,state-resident chain verification with value-dimension tiling; heavy-light decomposition for tree verification; accepted-path factor buffering with fused commit and verify; confidence-pruned EAGLE drafter trained on target features,4,4,4
+2027,HPCA,NJU & Ant Group,Twig: Parallel and Memory-Efficient Tree Speculative Decoding for Hybrid-Attention LLMs,ancestor-masked finite Neumann solver; value-tiled tensor-core tree verification; compact per-token factors for batched accepted-path commit; hardware-calibrated batch-wide verification budget,4,4,4
 
 # #### LLM Algorithm
 # Solution: enable ai chat with human, some people think is the way to AGI.
@@ -36,6 +46,13 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2024,ACL,ZJU,Draft & Verify: Lossless Large Language Model Acceleration via Self-Speculative Decoding,self-speculative decoding; skipped-layer draft path; adaptive draft-exit threshold,4,4,4
 2024,ACL,Meta,LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding,layer dropout with shared-head early exit; self-speculative decoding; KVQ cache reuse,4,4,4
 2024,arXiv,Princeton & UIUC,Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads,medusa heads appended to the last layer; medusa-2 joint training,4,4,4
+
+# ##### Runtime Optimization for Speculative Decoding
+# Serial draft–verify rounds expose draft latency, and shifts in draft–target agreement can make fixed draft budgets and fixed drafters waste work.
+# See [Speculative Decoding](#speculative-decoding) for the decoding algorithms and [Speculative Decoding Accelerators](../hardware/accelerators.md#speculative-decoding-accelerators) for hardware implementations.
+2026,ICLR,Stanford,Speculative Speculative Decoding,lossless asynchronous drafting across verification outcomes; geometric fan-out over accepted lengths and bonus tokens; cache-aware draft sampling; batch-size-aware cache-miss fallback,4,4,4
+2026,ICML,NJU,When Drafts Evolve: Speculative Decoding Meets Online Learning,verification feedback for online draft adaptation; dynamic regret bound on decoding speedup; previous-gradient hints for Hydra; exponentially weighted EAGLE draft ensembles; preference updates for lookahead reasoning,4,4,4
+2026,arXiv,Cambridge & Samsung AI Center,"Margins, Not Windows: Training-Free Per-Step Lossy Speculative Decoding","first-mismatch target probability-ratio verification; per-step tree depth, width, and node budget from draft confidence and rolling acceptance; pre-captured CUDA graphs for draft-tree shapes",4,4,4
 
 # ##### LLM Inference Based on Activation Sparsity 
 # Solution: Activation sparsity-based LLM inference aims to optimize the computational efficiency of large language models by leveraging the inherent sparsity in their activations, allowing for reduced resource consumption during inference.
