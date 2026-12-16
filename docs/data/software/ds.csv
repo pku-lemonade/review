@@ -58,8 +58,10 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2024,arXiv,SeaAI,Zero Bubble Pipeline Parallelism,B/W splitting; handcrafted zero-bubble scheduling; automatic schedule search via heuristic + ILP,3,4,2
 
 # #### LLM-specific Parallel Strategies
-# Focusing on the parallel strategies for LLM-specific deep learning systems.
+# Challenge: Split long sequences across GPUs while preserving cross-shard attention dependencies and keeping communication off the training critical path.
+# Related: See [Distributed Deep Learning Compilers](pl.md#distributed-deep-learning-compilers) for kernel compilation with fine-grained compute and communication overlap.
 2022,ACL,NUS,Sequence Parallelism: Long Sequence Training from System Perspective,splits input sequences into chunks; Ring Self-Attention; sparse attention,3,4,3
+2025,NeurIPS,TikTok & PolyU,ZeCO: Zero-Communication Overhead Sequence Parallelism for Linear Attention,All-Scan collective for pipelined neighbor-to-neighbor boundary state propagation; cumulative decay correction of local states; separate CUDA streams for state scan and intra-chunk attention,4,4,4
 
 # #### Parallel Strategies for LLM Training
 # Challenge: how to decide the parallel strategy for LLM training, the upper decision of parallelism strategies and kernel fusion of each worker.
@@ -163,6 +165,12 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2024,ICML,PKU,MuxServe: Flexible Spatial-Temporal Multiplexing for Multiple LLM Serving,multi-LLM serving; colocating multi LLM in one GPU-instance; CUDA MPS based optimization; PD based scheduler,3,3,3
 2025,ATC,THU,Weaver: Efficient Multi-LLM Serving with Attention Offloading,GPU memory harvest across GPU; harvest GPU memory and SM for hot LLM attention computation; GPU control flow optimization,3,3,3
 2026,SOSP,PKU & JD,"Janus: Multi-LLM Serving at Production Scale","dual-timescale Steady/Elastic pool scheduling; Gaussian-process capacity and elasticity models; three-dimensional vector bin-packing; xTensor virtual high-bandwidth-memory (HBM) pool for weights and key-value (KV) caches and activations; Active/Warm/Cold model lifecycle; device-to-device weight fork; Latest-Start-Time Iterative Moore-Hodgson (LST-IMH) deadline-aware request scheduling",3,4,4
+
+# #### Recurrent State Management for Hybrid LLM Serving
+# Challenge: Large in-place recurrent states cannot be truncated like token caches; materializing them at every boundary or decode step wastes memory capacity and bandwidth.
+# Related: See [KV Cache Reuse Systems](#kv-cache-reuse-systems) for token cache reuse and [Linear Attention State Capacity and Retention](algorithm.md#linear-attention-state-capacity-and-retention) for recurrent updates in model design.
+2025,MLSys,Princeton,Marconi: Prefix Caching for the Era of Hybrid LLMs,joint radix tree for key-value (KV) cache and state space model (SSM) checkpoints; speculative insertion to checkpoint shared input branches; final-token checkpointing for multi-turn reuse; eviction based on recency and floating-point operations saved per byte,4,3,4
+2026,NeurIPS,Yale,KVBuffer: IO-aware Serving for Linear Attention,paged key-value (KV) buffers for deferred state writeback; chunkwise decoding with batched state updates; parallel draft verification with accepted-token-only state folding; KV-only short-context decoding,3,4,4
 
 # #### KV Cache Reuse Systems
 # Solution: reduce redundant computation and high memory consumption during inference by allowing the reuse of previously computed key-value pairs for shared or repeated parts of input sequences.
