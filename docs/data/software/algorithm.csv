@@ -18,12 +18,19 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2024,NeurIPS,PKU,Visual Autoregressive Modeling: Scalable Image Generation via Next-Scale Prediction,VAR modeling with next-scale prediction; multi-scale quantization for coarse-to-fine tokenization; power-law scaling laws for visual AR models,4,5,5
 
 # #### Linear Attention State Capacity and Retention
-# Challenge: Fixed-size recurrent states limit long-context recall. More selective state updates and larger states must preserve affordable per-token computation and parallel training.
-# Solution: Parallelize delta-rule updates over chunks, increase capacity with sparse addressing, improve retention with structured decay, or keep selected key-value pairs alongside the recurrent state.
+# Challenge: Fixed-size recurrent states limit long-context recall. Increasing capacity or selecting state updates must preserve affordable per-token computation and parallel training.
+# Solution: Use chunkwise parallel delta-rule updates for training. Increase capacity with sparse addressing, and improve retention with structured decay or independent erase and write gates.
 # Related: See [Distributed Deep Learning Compilers](pl.md#distributed-deep-learning-compilers) for compiling linear-attention state propagation into GPU kernels with compute-communication overlap.
-2024,NeurIPS,MIT,Parallelizing Linear Transformers with the Delta Rule over Sequence Length,compact WY factorization of generalized Householder state transitions; lower-triangular solve for chunkwise delta-rule training; tensor-core matrix products with backward state recomputation; sliding-window and global attention hybrids,4,4,4
+# Related: See [Tiling Optimizations](ds.md#tiling-optimizations) for reducing recurrent-state traffic with tiled linear-attention kernels.
 2026,ICLR,CASIA,Householder-Diagonalized Linear Attention (HDLA): Utilizing Enhanced Decay Mechanism for Efficient Sequence Modeling,Householder-diagonalized decay; diagonal-plus-rank-2 state transitions; rank-generalized chunk-wise parallel algorithm,3,4,4
+2026,ICLR,MIT,Log-Linear Attention,Fenwick-tree partitioning with logarithmically growing recurrent state; input-dependent weighting of memory levels; hierarchical low-rank causal mask; chunkwise parallel scan in Triton,4,4,4
 2026,NeurIPS,Meta,Sparse Delta Memory: Scaling the State of Linear RNNs through Sparsity,product-key top-k sparse memory addressing; selected-slot gated delta updates; learned initial memory state; sparse-update rollback for memory-efficient backpropagation,4,4,4
+2026,NeurIPS,NVIDIA,Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention,independent key-channel erase and value-channel write gates; channel-wise state decay; compact WY representation of asymmetric rank-one updates for chunkwise training; gate-aware Triton backward pass,4,4,4
+
+# #### Hybrid Linear and Softmax Attention
+# Challenge: Linear attention reduces recurrent-state and compute costs but can lose precise token recall; hybridizing it with softmax attention must retain important tokens within a bounded attention budget.
+# Solution: Combine chunkwise recurrent processing with selective softmax key-value retention and route tokens to the appropriate attention path.
+2024,NeurIPS,MIT,Parallelizing Linear Transformers with the Delta Rule over Sequence Length,compact WY factorization of generalized Householder state transitions; lower-triangular solve for chunkwise delta-rule training; tensor-core matrix products with backward state recomputation; sliding-window and global attention hybrids,4,4,4
 2026,NeurIPS,HIT Shenzhen & PCL,STILL: Selecting Tokens for Intra-Layer Hybrid Attention to Linearize LLMs,sliding-window self-saliency scoring; per-head fixed-budget softmax key-value retention; chunkwise delayed token routing into softmax or recurrent linear attention; norm-preserving query/key feature map; joint normalization of the two attention branches,4,4,4
 
 # #### Recurrent-State Speculative Decoding
