@@ -227,10 +227,12 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2026,OSDI,SJTU & Guizhou University,ECHO: Efficient KV Cache Offloading with Lossless Prefetching for Serving Native Sparse Attention LLMs,graph-friendly GPU cache management; lossless intra-query and inter-query key-value (KV) prefetching; fused GPU kernel pipeline overlapping KV recall with indexer computation,4,4,2
 
 # #### KV Cache Evict Systems
-# Challenge: selectively discard the least important key-value pairs to free up memory for longer contexts or larger batch sizes without significantly degrading the model's generation quality or increasing computational overhead for the eviction process itself.
+# Challenge: Remove less useful key-value (KV) tokens or tensor elements without harming generation quality or introducing irregular memory accesses that offset the savings.
+# Related: See [LLM Weight and KV-Cache Compression](../hardware/accelerators.md#llm-weight-and-kv-cache-compression) for hardware designs that reduce memory traffic through cache compression.
 2023,NIPS,UT-Austin,H$_2$O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models,sparsity for small cache size; heavy-hitters; greedy algorithm for low-cost policy,,,
 2024,arXiv,Fujitsu,CO2: Precise Attention Score Observation for improving KV Cache Replacement in Large Language Models,long measurement step; decay of the accumulated attention score; adjusting FIFO cache size,,,
 2026,arXiv,Peking University,Multi-Segment Attention: Enabling Efficient KV-Cache Management for Faster Large Language Model Serving,multi-segment attention; asymcache expected-latency-aware kv eviction; non-contiguous kv cache reuse; adaptive chunking scheduler; position-aware recomputation cost,3,3,2
+2026,SC,NTU,HieraSparse: Hierarchical Semi-Structured Sparse KV Attention,"magnitude-loss-based dense/sparse block selection; 2:4 element pruning inside sparse key/value blocks; paged dense, nonzero and metadata pools; mixed dense and sparse Tensor Core kernels for prefill and decode; in-register attention fragment relayout",3,4,4
 
 # #### Systems with Other Caches
 # Solution: use other caches (not just KV cache) to improve the performance of LLM inference.
@@ -397,9 +399,11 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2026,OSDI,SJTU,LMETRIC: Simple is Better – Multiplication May Be All You Need for LLM  Request Scheduling,multiplication-based scheduling score combining new prefill tokens and batch size for load balance; two-phase KVCache hotspot detector for skew mitigation,3,2,3
 
 # #### Batching for Better Throughput
-# Challenge: the batching is a trade-off between the throughput and the latency. The requests in the same batch also call for different resources. Split different compute pattern request for different batches is a good idea.
+# Challenge: Batching must balance throughput and token latency when prefill and decode have different resource demands or when microbatches leave different pipeline stages idle.
+# Related: See [Model Parallelism](#Model-Parallelism) for partitioning models into execution stages.
 2025,OSDI,UA,NanoFlow: Towards Optimal Large Language Model Serving Throughput,LLM inference is indeed compute-bound; model-based batch size analysis; micro batch split for overlapping between all resources,4,4,3
 2025,arXiv,BUAA,OOCO: Latency-disaggregated Architecture for Online-Offline Co-locate LLM Serving,colocating online request and offline LLM request; SLO based schedule method,3,3,2
+2026,OSDI,Korea University,Revisiting Pipeline Parallelism for LLM Serving,latency-slack feedback for dynamic prefill chunk sizing; predictive chunk selection using profiled linear layers and online attention latency estimates; tile-aligned decode microbatch rebalancing by delaying and resuming requests; SGLang pipeline scheduling,4,4,3
 
 # ##### Info Predict Scheduling
 # Challenge: The general schedule if for better batching and meeting the SLO requirements. By predicting the information of the requests, we can make the schedule more efficient.
