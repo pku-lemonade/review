@@ -58,8 +58,10 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2024,arXiv,SeaAI,Zero Bubble Pipeline Parallelism,B/W splitting; handcrafted zero-bubble scheduling; automatic schedule search via heuristic + ILP,3,4,2
 
 # #### LLM-specific Parallel Strategies
-# Focusing on the parallel strategies for LLM-specific deep learning systems.
+# Challenge: Split long sequences across GPUs while preserving cross-shard attention dependencies and keeping communication off the training critical path.
+# Related: See [Distributed Deep Learning Compilers](pl.md#distributed-deep-learning-compilers) for kernel compilation with fine-grained compute and communication overlap.
 2022,ACL,NUS,Sequence Parallelism: Long Sequence Training from System Perspective,splits input sequences into chunks; Ring Self-Attention; sparse attention,3,4,3
+2025,NeurIPS,TikTok & PolyU,ZeCO: Zero-Communication Overhead Sequence Parallelism for Linear Attention,All-Scan collective for pipelined neighbor-to-neighbor boundary state propagation; cumulative decay correction of local states; separate CUDA streams for state scan and intra-chunk attention,4,4,4
 
 # #### Parallel Strategies for LLM Training
 # Challenge: how to decide the parallel strategy for LLM training, the upper decision of parallelism strategies and kernel fusion of each worker.
@@ -79,9 +81,11 @@ Year,Venue,Authors,Title,Tags,P,E,N
 # Challenge: when providing services to users, facing scalability, resource management, fault tolerance, and cost-effectiveness for building and deploying large-scale distributed applications and services.
 
 # ### Cloud Platform LLM Scheduling
-# Challenge: meet the SLO when providing LLM service on cloud platform.
+# Challenge: meet latency and availability service-level objectives (SLOs) despite changing power budgets and uneven regional demand and capacity.
+# Related: [SLO-Aware Systems](#slo-aware-systems) for request scheduling under latency constraints.
 2025,ASPLOS,Azure,TAPAS: Thermal- and Power-Aware Scheduling for LLM Inference in Cloud Platforms,thermal/power property characterization; dynamically adjust in response to power or cooling failures; thermal- and poweraware manner,4,3,2
 2026,ISCA,Meta,Power Sloshing in Compound Servers for Large-Scale AI Inference Workloads,dynamic CPU–GPU power budget reallocation; fast upscaling and gradual downscaling; SLO-Aware utilization targeting,4,4,2
+2026,SOSP,AWS,Taming Inference Workloads at Global Scale: Foundation Model Serving in Amazon Bedrock,bounded-staleness token-bucket admission; consistent-hash quota-writer subsetting; streaming token reconciliation; prompt-cache-stable cross-region routing; stochastic fair queueing (SFQ) and deficit round-robin (DRR); feedback-driven concurrency control,3,5,3
 
 # ### Resource Management in Cloud Platform
 # Challenge: recover idle or stranded compute capacity while respecting workload priorities, placement constraints, and service guarantees.
@@ -164,6 +168,12 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2025,ATC,THU,Weaver: Efficient Multi-LLM Serving with Attention Offloading,GPU memory harvest across GPU; harvest GPU memory and SM for hot LLM attention computation; GPU control flow optimization,3,3,3
 2026,SOSP,PKU & JD,"Janus: Multi-LLM Serving at Production Scale","dual-timescale Steady/Elastic pool scheduling; Gaussian-process capacity and elasticity models; three-dimensional vector bin-packing; xTensor virtual high-bandwidth-memory (HBM) pool for weights and key-value (KV) caches and activations; Active/Warm/Cold model lifecycle; device-to-device weight fork; Latest-Start-Time Iterative Moore-Hodgson (LST-IMH) deadline-aware request scheduling",3,4,4
 
+# #### Recurrent State Management for Hybrid LLM Serving
+# Challenge: Large in-place recurrent states cannot be truncated like token caches; materializing them at every boundary or decode step wastes memory capacity and bandwidth.
+# Related: See [KV Cache Reuse Systems](#kv-cache-reuse-systems) for token cache reuse and [Linear Attention State Capacity and Retention](algorithm.md#linear-attention-state-capacity-and-retention) for recurrent updates in model design.
+2025,MLSys,Princeton,Marconi: Prefix Caching for the Era of Hybrid LLMs,joint radix tree for key-value (KV) cache and state space model (SSM) checkpoints; speculative insertion to checkpoint shared input branches; final-token checkpointing for multi-turn reuse; eviction based on recency and floating-point operations saved per byte,4,3,4
+2026,NeurIPS,Yale,KVBuffer: IO-aware Serving for Linear Attention,paged key-value (KV) buffers for deferred state writeback; chunkwise decoding with batched state updates; parallel draft verification with accepted-token-only state folding; KV-only short-context decoding,3,4,4
+
 # #### KV Cache Reuse Systems
 # Solution: reduce redundant computation and high memory consumption during inference by allowing the reuse of previously computed key-value pairs for shared or repeated parts of input sequences.
 
@@ -227,10 +237,12 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2026,OSDI,SJTU & Guizhou University,ECHO: Efficient KV Cache Offloading with Lossless Prefetching for Serving Native Sparse Attention LLMs,graph-friendly GPU cache management; lossless intra-query and inter-query key-value (KV) prefetching; fused GPU kernel pipeline overlapping KV recall with indexer computation,4,4,2
 
 # #### KV Cache Evict Systems
-# Challenge: selectively discard the least important key-value pairs to free up memory for longer contexts or larger batch sizes without significantly degrading the model's generation quality or increasing computational overhead for the eviction process itself.
+# Challenge: Remove less useful key-value (KV) tokens or tensor elements without harming generation quality or introducing irregular memory accesses that offset the savings.
+# Related: See [LLM Weight and KV-Cache Compression](../hardware/accelerators.md#llm-weight-and-kv-cache-compression) for hardware designs that reduce memory traffic through cache compression.
 2023,NIPS,UT-Austin,H$_2$O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models,sparsity for small cache size; heavy-hitters; greedy algorithm for low-cost policy,,,
 2024,arXiv,Fujitsu,CO2: Precise Attention Score Observation for improving KV Cache Replacement in Large Language Models,long measurement step; decay of the accumulated attention score; adjusting FIFO cache size,,,
 2026,arXiv,Peking University,Multi-Segment Attention: Enabling Efficient KV-Cache Management for Faster Large Language Model Serving,multi-segment attention; asymcache expected-latency-aware kv eviction; non-contiguous kv cache reuse; adaptive chunking scheduler; position-aware recomputation cost,3,3,2
+2026,SC,NTU,HieraSparse: Hierarchical Semi-Structured Sparse KV Attention,"magnitude-loss-based dense/sparse block selection; 2:4 element pruning inside sparse key/value blocks; paged dense, nonzero and metadata pools; mixed dense and sparse Tensor Core kernels for prefill and decode; in-register attention fragment relayout",3,4,4
 
 # #### Systems with Other Caches
 # Solution: use other caches (not just KV cache) to improve the performance of LLM inference.
@@ -397,9 +409,11 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2026,OSDI,SJTU,LMETRIC: Simple is Better – Multiplication May Be All You Need for LLM  Request Scheduling,multiplication-based scheduling score combining new prefill tokens and batch size for load balance; two-phase KVCache hotspot detector for skew mitigation,3,2,3
 
 # #### Batching for Better Throughput
-# Challenge: the batching is a trade-off between the throughput and the latency. The requests in the same batch also call for different resources. Split different compute pattern request for different batches is a good idea.
+# Challenge: Batching must balance throughput and token latency when prefill and decode have different resource demands or when microbatches leave different pipeline stages idle.
+# Related: See [Model Parallelism](#Model-Parallelism) for partitioning models into execution stages.
 2025,OSDI,UA,NanoFlow: Towards Optimal Large Language Model Serving Throughput,LLM inference is indeed compute-bound; model-based batch size analysis; micro batch split for overlapping between all resources,4,4,3
 2025,arXiv,BUAA,OOCO: Latency-disaggregated Architecture for Online-Offline Co-locate LLM Serving,colocating online request and offline LLM request; SLO based schedule method,3,3,2
+2026,OSDI,Korea University,Revisiting Pipeline Parallelism for LLM Serving,latency-slack feedback for dynamic prefill chunk sizing; predictive chunk selection using profiled linear layers and online attention latency estimates; tile-aligned decode microbatch rebalancing by delaying and resuming requests; SGLang pipeline scheduling,4,4,3
 
 # ##### Info Predict Scheduling
 # Challenge: The general schedule if for better batching and meeting the SLO requirements. By predicting the information of the requests, we can make the schedule more efficient.
@@ -732,12 +746,13 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2025,arXiv,NTU,ReSpec: Towards Optimizing Speculative Decoding in Reinforcement Learning Systems,spec in RL LLM acceleration; dynamic batch size adjustment in runtime; lets the drafter chase high-reward modes only,4,3,3
 
 # #### RLHF System
-# Challenge: RL system includes both training and inference. On top of that, multi agents(LLMs) when running in parallel, which makes the data flow more complex.
+# Challenge: coordinate trainer and rollout execution and model-weight consistency while containing long-tail delays and failures in reinforcement learning from human feedback (RLHF) and other RL post-training pipelines.
 # Related: [GPU-GPU Communication](#gpu-gpu-communication) for the interconnect constraints of trainer-to-rollout weight transfer.
 2025,EuroSys,HKU,HybridFlow: A Flexible and Efficient RLHF Framework,auto-mapping model placement; 3D-HybridEngine to reduce the communication overhead; hybrid programming,4,4,3
 2025,arXiv,Alibaba,Reinforcement Learning Optimization for Large-Scale Learning: An Efficient and User-Friendly Scaling Library,bind many LLMs in one device cluster; fix the batch problem of long tail requests; reuse many utils in HybridFlow,4,4,2
 2025,arXiv,FDU,DistFlow: A Fully Distributed RL Framework for Scalable and Efficient LLM Post-Training,distributed controller for better scalability; fully decoupled DAG-defined RL pipeline; linear scalability,3,3,2
 2026,SOSP,UW-Madison,"TensorHub: Scalable and Elastic Weight Transfer for LLM RL Training","Reference-Oriented Storage (ROS) over application-owned weight replicas; publish/unpublish mutability contract; retention protocol with last-replica CPU offload; topology-aware pipelined remote direct memory access (RDMA) replication; replica-level control-plane transactions; cross-datacenter seeding with smart skipping",4,5,4
+2026,OSDI,ZJU,RobustRL: Role-based Fault Tolerance System for RL Post-Training,role-phase-aware failure detection; trainer-rollout failure isolation; rollout-backed trainer warm standbys; per-step asynchronous checkpointing; dynamic Unified Communication X (UCX) GPU-to-GPU weight synchronization; relay-assisted rollout weight synchronization,3,4,4
 
 # #### Agentic RL System
 # Challenge: multi-agent systems require efficient communication and coordination among agents, which can lead to increased complexity and overhead in system design and implementation.
