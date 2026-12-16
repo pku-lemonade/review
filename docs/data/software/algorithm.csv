@@ -19,11 +19,12 @@ Year,Venue,Authors,Title,Tags,P,E,N
 
 # #### Linear Attention State Capacity and Retention
 # Challenge: Fixed-size recurrent states limit long-context recall. More selective state updates and larger states must preserve affordable per-token computation and parallel training.
-# Solution: Parallelize delta-rule updates over chunks, increase capacity with sparse addressing, or improve retention with structured decay.
+# Solution: Parallelize delta-rule updates over chunks, increase capacity with sparse addressing, improve retention with structured decay, or keep selected key-value pairs alongside the recurrent state.
 # Related: See [Distributed Deep Learning Compilers](pl.md#distributed-deep-learning-compilers) for compiling linear-attention state propagation into GPU kernels with compute-communication overlap.
 2024,NeurIPS,MIT,Parallelizing Linear Transformers with the Delta Rule over Sequence Length,compact WY factorization of generalized Householder state transitions; lower-triangular solve for chunkwise delta-rule training; tensor-core matrix products with backward state recomputation; sliding-window and global attention hybrids,4,4,4
 2026,ICLR,CASIA,Householder-Diagonalized Linear Attention (HDLA): Utilizing Enhanced Decay Mechanism for Efficient Sequence Modeling,Householder-diagonalized decay; diagonal-plus-rank-2 state transitions; rank-generalized chunk-wise parallel algorithm,3,4,4
 2026,NeurIPS,Meta,Sparse Delta Memory: Scaling the State of Linear RNNs through Sparsity,product-key top-k sparse memory addressing; selected-slot gated delta updates; learned initial memory state; sparse-update rollback for memory-efficient backpropagation,4,4,4
+2026,NeurIPS,HIT Shenzhen & PCL,STILL: Selecting Tokens for Intra-Layer Hybrid Attention to Linearize LLMs,sliding-window self-saliency scoring; per-head fixed-budget softmax key-value retention; chunkwise delayed token routing into softmax or recurrent linear attention; norm-preserving query/key feature map; joint normalization of the two attention branches,4,4,4
 
 # #### Recurrent-State Speculative Decoding
 # Challenge: Speculative verification for recurrent models can require a full state snapshot per candidate, and advancing the accepted state incurs frequent writes of large recurrent matrices.
