@@ -87,6 +87,12 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2026,ISCA,Meta,Power Sloshing in Compound Servers for Large-Scale AI Inference Workloads,dynamic CPU–GPU power budget reallocation; fast upscaling and gradual downscaling; SLO-Aware utilization targeting,4,4,2
 2026,SOSP,AWS,Taming Inference Workloads at Global Scale: Foundation Model Serving in Amazon Bedrock,bounded-staleness token-bucket admission; consistent-hash quota-writer subsetting; streaming token reconciliation; prompt-cache-stable cross-region routing; stochastic fair queueing (SFQ) and deficit round-robin (DRR); feedback-driven concurrency control,3,5,3
 
+# ### Machine Learning on Preemptible GPU Instances
+# Challenge: Low-cost cloud GPU instances can be reclaimed on short notice. Distributed training and serving systems must adapt their parallel configurations and migrate state quickly enough to limit lost work and tail latency.
+# Related: [Cloud Platform LLM Scheduling](#cloud-platform-llm-scheduling) for serving under infrastructure constraints and [ML Training Systems](#ml-training-systems) for distributed training recovery.
+2024,ASPLOS,CMU,SpotServe: Serving Generative Large Language Models on Preemptible Instances,"adaptive data, pipeline, and tensor parallelism; Kuhn-Munkres device matching to reuse model weights and key-value (KV) cache; memory-bounded progressive context migration; token-level inference recovery within the preemption grace period",4,4,3
+2024,NSDI,CMU,"Parcae: Proactive, Liveput-Optimized DNN Training on Preemptible Instances",spot capacity forecasting with autoregressive integrated moving average (ARIMA); Monte Carlo preemption sampling; dynamic programming for liveput (expected training throughput under preemption); pipeline-aware live migration,4,3,3
+
 # ### Resource Management in Cloud Platform
 # Challenge: recover idle or stranded compute capacity while respecting workload priorities, placement constraints, and service guarantees.
 # Related: [Cloud Storage Cost and Resource Management](#cloud-storage-cost-and-resource-management) for storage-side resource sharing and cost trade-offs.
