@@ -285,3 +285,7 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2015,PLDI,Stanford,Verification of Producer-Consumer Synchronization in GPU Programs,no deadlocks in warp-specialized kernels; safe reuse of named barriers across synchronization rounds; no data races in shared memory,4,3,4
 2026,OOPSLA,Stanford,Equivalence Checking of ML GPU Kernels,structured thread blocks with static control flow and addresses; race-checked symbolic execution; exponential-polynomial equivalence checking,4,3,3
 2026,arXiv,CMU,SentryWard: Formal Verification of Warp-Specialized GPU Kernels,consistent barrier synchronization across execution schedules; no data races in GPU memory; safe access to tensor memory between allocation and release,4,4,4
+
+# #### Formal Verification of Hardware Designs
+# Challenge: Properties proved on simplified cycle-level models must also hold under the event-driven semantics of the original RTL, where events can interleave across module boundaries.
+2025,OOPSLA,KAIST & FuriosaAI,Revamping Verilog Semantics for Foundational Verification,least fixed points for cycle-level Verilog evaluation; modular verification through composition of submodule transition functions; formal equivalence between cycle-level semantics and corrected event-driven scheduling semantics,5,4,5
