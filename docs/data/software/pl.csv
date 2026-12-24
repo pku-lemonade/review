@@ -289,3 +289,4 @@ Year,Venue,Authors,Title,Tags,P,E,N
 # #### Formal Verification of Hardware Designs
 # Challenge: Properties proved on simplified cycle-level models must also hold under the event-driven semantics of the original RTL, where events can interleave across module boundaries.
 2025,OOPSLA,KAIST & FuriosaAI,Revamping Verilog Semantics for Foundational Verification,least fixed points for cycle-level Verilog evaluation; modular verification through composition of submodule transition functions; formal equivalence between cycle-level semantics and corrected event-driven scheduling semantics,5,4,5
+2026,arXiv,Huawei,OptiLean: Trusted and Scalable Agentic Hardware Optimization under Formal Specifications,independent Lean proof checking against fixed specifications; structure-preserving translation of RTL combinators; hierarchical contracts for functional correctness and worst-case completion bounds,2,2,3
