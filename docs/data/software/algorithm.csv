@@ -18,13 +18,21 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2024,NeurIPS,PKU,Visual Autoregressive Modeling: Scalable Image Generation via Next-Scale Prediction,VAR modeling with next-scale prediction; multi-scale quantization for coarse-to-fine tokenization; power-law scaling laws for visual AR models,4,5,5
 
 # #### Linear Attention State Capacity and Retention
-# Challenge: Fixed-size recurrent states limit long-context recall. Increasing capacity or selecting state updates must preserve affordable per-token computation and parallel training.
-# Solution: Use chunkwise parallel delta-rule updates for training. Increase capacity with sparse addressing, and improve retention with structured decay or independent erase and write gates.
+# Challenge: A fixed-size associative state limits long-context recall and struggles to represent nested structures.
+# Solution: Organize memory into multiple levels, address a larger state sparsely, or add a differentiable stack that preserves chunkwise parallel training.
+# Related: See [Linear Attention State Updates](#linear-attention-state-updates) for changing how information is retained in a recurrent state.
+2026,ICLR,MIT,Log-Linear Attention,Fenwick-tree partitioning with logarithmically growing recurrent state; input-dependent weighting of memory levels; hierarchical low-rank causal mask; chunkwise parallel scan in Triton,4,4,4
+2026,ICML,UIC,"Push, Pop, Parallelize: Stack-Augmented Linear Attention via the Delta Rule",Laplacian soft stack addressing; rank-one push and pop transitions; stack-conditioned residual delta updates; two virtual steps per token for chunkwise training,3,4,4
+2026,NeurIPS,Meta,Sparse Delta Memory: Scaling the State of Linear RNNs through Sparsity,product-key top-k sparse memory addressing; selected-slot gated delta updates; learned initial memory state; sparse-update rollback for memory-efficient backpropagation,4,4,4
+
+# #### Linear Attention State Updates
+# Challenge: Recurrent models must control what they erase, preserve, or write without losing stable updates or chunkwise parallel training.
+# Solution: Structure the state decay, separate erase and write gates, or introduce a parallelizable momentum state.
+# Related: See [Linear Attention State Capacity and Retention](#linear-attention-state-capacity-and-retention) for changing the structure and capacity of the recurrent state.
 # Related: See [Distributed Deep Learning Compilers](pl.md#distributed-deep-learning-compilers) for compiling linear-attention state propagation into GPU kernels with compute-communication overlap.
 # Related: See [Tiling Optimizations](ds.md#tiling-optimizations) for reducing recurrent-state traffic with tiled linear-attention kernels.
 2026,ICLR,CASIA,Householder-Diagonalized Linear Attention (HDLA): Utilizing Enhanced Decay Mechanism for Efficient Sequence Modeling,Householder-diagonalized decay; diagonal-plus-rank-2 state transitions; rank-generalized chunk-wise parallel algorithm,3,4,4
-2026,ICLR,MIT,Log-Linear Attention,Fenwick-tree partitioning with logarithmically growing recurrent state; input-dependent weighting of memory levels; hierarchical low-rank causal mask; chunkwise parallel scan in Triton,4,4,4
-2026,NeurIPS,Meta,Sparse Delta Memory: Scaling the State of Linear RNNs through Sparsity,product-key top-k sparse memory addressing; selected-slot gated delta updates; learned initial memory state; sparse-update rollback for memory-efficient backpropagation,4,4,4
+2026,ICML,HKUST(GZ),MDN: Parallelizing Stepwise Momentum for Delta Linear Attention,stepwise momentum with a separate recurrent state; geometric coefficient factorization for causal chunkwise training; spectral stability constraints on gates; materialized correction values for the Triton backward pass,4,4,4
 2026,NeurIPS,NVIDIA,Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention,independent key-channel erase and value-channel write gates; channel-wise state decay; compact WY representation of asymmetric rank-one updates for chunkwise training; gate-aware Triton backward pass,4,4,4
 
 # #### Hybrid Linear and Softmax Attention
