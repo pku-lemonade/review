@@ -28,6 +28,7 @@ Year,Venue,Authors,Title,Tags,P,E,N
 
 # ### CGRA Mapping algorithm
 # Challenge: The scalability bottleneck in space-time mapping for large-scale CGRAs due to the exponential growth of the combined search space.
+2018,PACT,UCLA,Hybrid Optimization/Heuristic Instruction Scheduling for Programmable Accelerator Codesign,two-phase scheduling with rerouting; stochastic placement with MILP routing and timing,4,3,3
 2023,DATE,USI,SAT-MapIt: A SAT-based Modulo Scheduling Mapper for Coarse Grain Reconfigurable Architectures,Kernel Mobility Schedule (KMS) for SAT pruning; SAT-based exact modulo scheduling formulation,3,3,3
 2025,DATE,USI,Monomorphism-based CGRA Mapping via Space and Time Decoupling,space-time decoupling mapping;SMT-based scheduling;subgraph monomorphism for physical routing,4,3,4
 
