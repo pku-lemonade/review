@@ -641,8 +641,11 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2026,arXiv,PKU,UltraEP: Unleash MoE Training and Inference on Rack-Scale Nodes with Near-Optimal Load Balancing,exact-load real-time load balancing; quota-driven planning; rack-scale node native communication,3,3,2
 
 # ##### Architectural Innovations
+# Challenge: The expert architecture and distributed execution mapping jointly determine model capacity, communication volume, and device utilization.
+# Related: See [Compute-Kernel-Level Optimizations](#compute-kernel-level-optimizations) for efficient expert and routing kernels.
 2025,arXiv,Shanghai AI,Linear-MoE: Linear Sequence Modeling Meets Mixture-of-Experts,linear sequence modeling with MoE; sparse activation via moe layers; hybrid models combining linear-moe and transformer-moe layers,,,
 2025,arXiv,Berkeley,HeterMoE: Efficient Training of Mixture-of-Experts Models on Heterogeneous GPUs,zebra parallelism; attention-expert disaggregation; asymmetric expert assignment mechanism; gather and squeeze strategy,4,5,3
+2026,ICML,ASU,Multi-Head LatentMoE and Head Parallel: Communication-Efficient and Deterministic MoE Parallelism,independent latent MoE heads with per-head routers and experts; deterministic all-to-all before routing via head parallelism; SRAM-streamed top-k routing with sparse backward gradients; exact GELU expert computation via block-sparse FlexAttention with softmax-normalizer recovery and offset subtraction,4,4,4
 
 # ##### Compute-Kernel-Level Optimizations
 2025,arXiv,SJTU,Samoyeds: Accelerating MoE Models with Structured Sparsity Leveraging Sparse Tensor Cores,dual-side structured sparsity; sparse-sparse matrix multiplication kernel; vector-wise + 2:4 hybrid sparsity; token-aware activation compression,,,
