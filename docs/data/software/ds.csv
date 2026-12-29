@@ -58,10 +58,11 @@ Year,Venue,Authors,Title,Tags,P,E,N
 2024,arXiv,SeaAI,Zero Bubble Pipeline Parallelism,B/W splitting; handcrafted zero-bubble scheduling; automatic schedule search via heuristic + ILP,3,4,2
 
 # #### LLM-specific Parallel Strategies
-# Challenge: Split long sequences across GPUs while preserving cross-shard attention dependencies and keeping communication off the training critical path.
+# Challenge: Split long sequences across GPUs, balance attention work across different document lengths, and keep cross-shard communication off the training critical path.
 # Related: See [Distributed Deep Learning Compilers](pl.md#distributed-deep-learning-compilers) for kernel compilation with fine-grained compute and communication overlap.
 2022,ACL,NUS,Sequence Parallelism: Long Sequence Training from System Perspective,splits input sequences into chunks; Ring Self-Attention; sparse attention,3,4,3
 2025,NeurIPS,TikTok & PolyU,ZeCO: Zero-Communication Overhead Sequence Parallelism for Linear Attention,All-Scan collective for pipelined neighbor-to-neighbor boundary state propagation; cumulative decay correction of local states; separate CUDA streams for state scan and intra-chunk attention,4,4,4
+2026,MLSys,UCSD,Efficient Long-Context Language Model Training by Core Attention Disaggregation,parameter-free core attention tasks at query-shard granularity; communication-aware greedy placement and rebatching; GPU time sharing as in-place attention servers; ping-pong nanobatches to overlap transfers with compute; reuse of pipeline bubbles for attention tasks,4,4,4
 
 # #### Parallel Strategies for LLM Training
 # Challenge: how to decide the parallel strategy for LLM training, the upper decision of parallelism strategies and kernel fusion of each worker.
