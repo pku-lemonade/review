@@ -242,7 +242,6 @@ Year,Venue,Authors,Title,Tags,P,E,N
 
 # ##### HLS Verification and Debugging
 # Solution: Develop automated tools for bug detection, formal verification, and cross-level debugging to ensure the correctness of HLS designs.
-2024,FPGA,Cornell,Formal Verification of Source-to-Source Transformations for HLS,hybrid verification via concrete interpretation of control-flow and symbolic analysis of dataflow; Computation Directed Acyclic Graph (CDAG) as a syntax-agnostic semantic representation; formal equivalence proof for Statically Interpretable Control-Flow (SICF) programs,4,4,4
 2024,MICRO,PKU,Hestia: An Efficient Cross-level Debugger for High-level Synthesis,allowing inspection at multiple granularities; establishes the correspondence at different levels; a multi-level interpreter for three levels,4,4,4
 2024,LAD,UIUC,An Iteratively-refined Dataset for High-Level Synthesis Functional Verification through LLM-Aided Bug Injection,Chrysalis dataset with bug injection; ICL+RAG+CoT bug injection methodology; iteratively-refined HLS verification dataset,4,4,4
 
@@ -278,6 +277,12 @@ Year,Venue,Authors,Title,Tags,P,E,N
 # #### HLS program analysis
 # Solution: verifying functional correctness of HLS, analyzing performance bottlenecks, ensuring interface compatibility
 2025,FPGA,UoE,Latency Insensitivity Testing for Dataflow HLS Designs,Automated Latency Insensitivity Testing; Parallel Hardware-Accelerated Testing Platform; Test space reduction; Stalling Units (SU),4,4,4
+
+# #### Equivalence Checking for Accelerator Compiler Transformations
+# Challenge: Accelerator compiler transformations can radically change control flow, memory layouts, and synchronization, making it difficult to verify semantic equivalence with the original program.
+# Solution: Combine concrete interpretation of control flow with symbolic analysis of dataflow to compare final memory states across structurally different programs.
+2024,FPGA,Cornell,Formal Verification of Source-to-Source Transformations for HLS,hybrid verification via concrete interpretation of control-flow and symbolic analysis of dataflow; Computation Directed Acyclic Graph (CDAG) as a syntax-agnostic semantic representation; formal equivalence proof for Statically Interpretable Control-Flow (SICF) programs,4,4,4
+2026,PACT,AMD,Practical Correctness and Equivalence Checking for MLIR,PEQC-MLIR; hybrid concrete-symbolic interpretation of concurrent MLIR programs; incremental happens-before graph construction for race detection; single-schedule verification under restricted determinism,4,4,3
 
 # #### Formal Verification of GPU Kernels
 # Challenge: Concurrent GPU threads and asynchronous hardware operations can interleave in many ways, making it difficult to establish synchronization safety and functional correctness for optimized kernels across all legal schedules.
